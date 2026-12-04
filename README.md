@@ -1,3 +1,14 @@
-DjBSaUHQqIXmPn8H
-postgresql://postgres:[YOUR-PASSWORD]@db.ctcyxecvpxnvswtesriq.supabase.co:5432/postgres
-postgresql://postgres.ctcyxecvpxnvswtesriq:[YOUR-PASSWORD]@aws-1-eu-west-1.pooler.supabase.com:6543/postgres
+# Task Flow
+
+A simple team Task mangment Saas Application built with Next.js 16
+
+# Tech Stack
+
+-Next.js 16
+-Typescript
+-Tailwindcss
+-Shadcn/ui
+
+# Status
+
+currently in development project setup
