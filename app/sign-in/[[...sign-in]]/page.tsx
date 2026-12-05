@@ -1,10 +1,9 @@
 import { SignIn } from "@clerk/nextjs";
-import { Suspense } from "react";
 
 export default function SignInPage() {
   return (
-    <Suspense>
-      <SignIn />
-    </Suspense>
+    <main className="flex min-h-screen flex-1 items-center justify-center px-4 py-8 sm:px-6 sm:py-12 md:px-8">
+      <SignIn fallbackRedirectUrl="/" signUpUrl="/sign-up" />
+    </main>
   );
 }
