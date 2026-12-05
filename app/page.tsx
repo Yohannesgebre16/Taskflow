@@ -12,12 +12,6 @@ export default function Home() {
           <Button>
             <Link href="/dashboard">Go to Dashboard</Link>
           </Button>
-          <Button variant="outline">
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button variant="outline">
-            <Link href="/register">Register</Link>
-          </Button>
         </CardContent>
       </Card>
     </div>
