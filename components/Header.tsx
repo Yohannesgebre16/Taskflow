@@ -21,7 +21,7 @@ export default function Header() {
           </Show>
           {/*this is custom sigin url code */}
           <Show when="signed-in">
-            <Button variant="ghost" asChild>
+            <Button variant="ghost" aschild>
               <Link href="/dashboard">Dashboard</Link>
             </Button>
             <UserButton afterSignOutUrl="/" />
