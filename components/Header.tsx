@@ -11,7 +11,7 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <Show when="signed-in">
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <Button variant="ghost">Sign In</Button>
             </SignInButton>
@@ -20,7 +20,7 @@ export default function Header() {
             </SignUpButton>
           </Show>
           {/*this is custom sigin url code */}
-          <Show when="signed-out">
+          <Show when="signed-in">
             <Button variant="ghost" asChild>
               <Link href="/dashboard">Dashboard</Link>
             </Button>
