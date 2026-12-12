@@ -39,8 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-/app/generated/prisma
+src/generated/prisma/
 # Some refresh folders 
 /app/dynamic
 /app/products
