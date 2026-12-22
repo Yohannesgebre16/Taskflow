@@ -15,6 +15,7 @@ model User {
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
   workspace Workspace[]
+  task      Task[]
 }
 
 // One to many relationship
@@ -26,4 +27,29 @@ model Workspace {
   updatedAt   DateTime @updatedAt
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
+}
+
+//Task model 
+enum Status {
+  TODO
+  IN_Progress
+  DONE
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  status      Status   @default(TODO)
+  priority    Priority @default(MEDIUM)
+  userId      Int
+  createdby   User     @relation(fields: [userId], references: [id])
 }
