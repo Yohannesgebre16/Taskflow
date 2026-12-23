@@ -27,12 +27,13 @@ model Workspace {
   updatedAt   DateTime @updatedAt
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
+  task        Task[]
 }
 
 //Task model 
 enum Status {
   TODO
-  IN_Progress
+  IN_PROGRESS
   DONE
 }
 
@@ -43,13 +44,15 @@ enum Priority {
 }
 
 model Task {
-  id          Int      @id @default(autoincrement())
+  id          Int        @id @default(autoincrement())
   title       String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  status      Status   @default(TODO)
-  priority    Priority @default(MEDIUM)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  status      Status     @default(TODO)
+  priority    Priority   @default(MEDIUM)
   userId      Int
-  createdby   User     @relation(fields: [userId], references: [id])
+  createdby   User       @relation(fields: [userId], references: [id])
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+  workspaceId Int?
 }
