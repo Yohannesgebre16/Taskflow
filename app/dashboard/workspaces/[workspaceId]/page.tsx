@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
 import { notFound } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
 export default async function WorkspaceDetail({
   params,
 }: {
@@ -45,6 +48,12 @@ export default async function WorkspaceDetail({
         <h1>{workspace.name}</h1>
         <h2>{workspace.description || "No description"}</h2>
       </div>
+      {/*Then ido like show the list of the task that belongs to that specfic workspace*/}
+
+      {/*after that i am gonna create a button inorder to create new task*/}
+      <Button>
+        <Link href="/dashboard/workspaces/new">Create new task</Link>
+      </Button>
     </div>
   );
 }

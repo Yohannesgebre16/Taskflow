@@ -6,10 +6,10 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 
-export default async function createTask(formData:FormData){
+export async function createTask(formData:FormData){
     const clerkuser = await currentUser()
     if(!clerkuser) redirect("/sign-in")
-    const name = String (formData.get("name") ?? '').trim()
+    const name = String (formData.get("title") ?? '').trim()
     const description = String(formData.get("description")?? '').trim() 
     const priority = String(formData.get("priority") ?? 'MEDIUM' ) || "MEDIUM"
     const status = String (formData.get("status") ?? 'TODO' ).trim() || "TODO"
