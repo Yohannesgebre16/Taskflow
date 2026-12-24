@@ -1,27 +1,27 @@
-import { syncusers } from "../../lib/sync-users"
-import { prisma } from "@/lib/prisma"
-import { currentUser } from "@clerk/nextjs/server"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import { syncusers } from "../../lib/sync-users";
+import { prisma } from "@/lib/prisma";
+import { currentUser } from "@clerk/nextjs/server";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default async function Dashboard() {
-  await syncusers()
+  await syncusers();
 
-  const clerkUser = await currentUser()
+  const clerkUser = await currentUser();
 
   if (!clerkUser) {
-    return <div className="p-6">Please log in</div>
+    return <div className="p-6">Please log in</div>;
   }
 
   const user = await prisma.user.findUnique({
     where: {
       clerkId: clerkUser.id,
     },
-  })
+  });
 
   if (!user) {
-    return <div className="p-6">User not found</div>
+    return <div className="p-6">User not found</div>;
   }
 
   const workspaces = await prisma.workspace.findMany({
@@ -31,7 +31,7 @@ export default async function Dashboard() {
     orderBy: {
       createdAt: "desc",
     },
-  })
+  });
 
   return (
     <div className="container mx-auto py-10 px-4">
@@ -74,5 +74,5 @@ export default async function Dashboard() {
         </div>
       )}
     </div>
-  )
+  );
 }
