@@ -51,5 +51,6 @@ export default async function createTask(formData:FormData){
         },
     })
     revalidatePath(`/workspaces/${workspace.id}`)
+    redirect(`/workspace/${workspace.id}`)
 
 }
