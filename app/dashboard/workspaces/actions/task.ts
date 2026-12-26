@@ -9,14 +9,13 @@ import { redirect } from "next/navigation"
 export async function createTask(formData:FormData){
     const clerkuser = await currentUser()
     if(!clerkuser) redirect("/sign-in")
-    const name = String (formData.get("title") ?? '').trim()
+    const title = String (formData.get("title") ?? '').trim()
     const description = String(formData.get("description")?? '').trim() 
-    const priority = String(formData.get("priority") ?? 'MEDIUM' ) || "MEDIUM"
-    const status = String (formData.get("status") ?? 'TODO' ).trim() || "TODO"
-    const workspaceIdraw = String (formData.get("workspaceId")?? '').trim()
-    const workspaceId = Number(workspaceIdraw)
-    if(!name || !priority || !status){
-        throw new Error("Please fill all the fields properly!!!")
+    const priority = String(formData.get("priority") ?? 'MEDIUM' ) 
+    const status = String (formData.get("status") ?? 'TODO' ).trim() 
+    const workspaceId = Number(formData.get('workspaceId'))
+    if(!title || !workspaceId){
+        throw new Error("Title and workspaceId required!!!")
     }
 
     const user = await prisma.user.findUnique({
@@ -41,7 +40,7 @@ export async function createTask(formData:FormData){
 
     await prisma.task.create({
         data:{
-            title: name.trim(),
+            title,
             description:description || null,
             priority: priority as any , 
             status: status as any,
@@ -50,7 +49,7 @@ export async function createTask(formData:FormData){
 
         },
     })
-    revalidatePath(`/workspaces/${workspace.id}`)
-    redirect(`/workspace/${workspace.id}`)
+    revalidatePath(`/dashboard/workspaces/${workspace.id}`)
+    redirect(`/dashboard/workspaces/${workspace.id}`)
 
 }
