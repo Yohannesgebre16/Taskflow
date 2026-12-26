@@ -52,6 +52,7 @@ export function CreateTaskForm ({workspaceId}: Props){
                         </SelectContent>
                     </Select>
                 </div>
+                <Button className="w-full" type="submit">Create Task</Button>
                </form>
             </CardContent>
         </Card>
