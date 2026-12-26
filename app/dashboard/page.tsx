@@ -62,7 +62,7 @@ export default async function Dashboard() {
               className="hover:shadow-md transition-shadow"
             >
               <CardHeader>
-                <CardTitle className="text-xl">{workspace.name}</CardTitle>
+               <Link href={`/dashboard/workspaces/${workspace.id}`}> <CardTitle className="text-xl">{workspace.name}</CardTitle></Link>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-sm">
