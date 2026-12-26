@@ -2,9 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-
-
-import { createTask } from "../actions/task"
+import { CreateTaskForm } from "@/components/CreateTaskForm"
 
 export default async function WorkspaceDetail({
   params,
@@ -38,6 +36,11 @@ export default async function WorkspaceDetail({
       id,
       userId: user.id,
     },
+    include:{
+      tasks:{
+        orderBy:{createdAt: "desc"},
+      },
+    },
   });
 
   if (!workspace) {
@@ -51,8 +54,23 @@ export default async function WorkspaceDetail({
         <h2>{workspace.description || "No description"}</h2>
       </div>
       {/*Then ido like show the list of the task that belongs to that specfic workspace*/}
-
-      
+      <section>
+        <h3>Tasks</h3>
+        {workspaces.task.length === 0?(
+          <p>No tasks yet</p>
+        ):(
+          <ul className="space-y-2">
+            {workspace.tasks.map((task)=>(
+              <li key={task.id} className="border p-3 rounded">
+                <div>{task.title}</div>
+                {task.description && <p className="text-sm">{task.description}</p>}
+                <div className="text-xs opacity-75">{task.status} {task.priority}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <CreateTaskForm workspaceId={workspace.id}/>
     </div>
   );
 }
