@@ -53,3 +53,37 @@ export async function createTask(formData:FormData){
     redirect(`/dashboard/workspaces/${workspace.id}`)
 
 }
+
+
+export async function deleteTask (taskId: number , workspaceId: number){
+    const clerkUser = await currentUser()
+    if(!clerkUser){
+        throw new Error("Unauthorized")
+    }
+    const user = await prisma.user.findUnique({
+        where:{
+            clerkId: clerkUser.id
+        }
+    })
+
+    if(!user){
+        throw new Error("User not found")
+    }
+    const task = await prisma.task.findFirst({
+        where:{
+            id: taskId,
+            userId: user.id,
+            workspaceId: workspaceId
+        }
+    })
+    if(!task){
+        throw new Error("Task not found or you donot have the permission")
+    }
+
+    await prisma.task.delete({
+        where:{
+            id: taskId,
+        }
+    })
+    revalidatePath(`/dashboard/workspaces/${workspaceId}`)
+}
