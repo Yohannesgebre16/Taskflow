@@ -36,13 +36,17 @@ export default async function WorkspaceDetail({
       id,
       userId: user.id,
     },
-    include:{
-      tasks:{
-        orderBy:{createdAt: "desc"},
-      },
-    },
+   
   });
 
+  const tasks = await prisma.task.findMany({
+    where:{
+      workspaceId: workspace.id
+    },
+    orderBy:{
+      createdAt: "desc"
+    },
+  })
   if (!workspace) {
     notFound();
   }
@@ -56,11 +60,11 @@ export default async function WorkspaceDetail({
       {/*Then ido like show the list of the task that belongs to that specfic workspace*/}
       <section>
         <h3>Tasks</h3>
-        {workspaces.task.length === 0?(
+        {tasks.length === 0?(
           <p>No tasks yet</p>
         ):(
           <ul className="space-y-2">
-            {workspace.tasks.map((task)=>(
+            {tasks.map((task)=>(
               <li key={task.id} className="border p-3 rounded">
                 <div>{task.title}</div>
                 {task.description && <p className="text-sm">{task.description}</p>}
