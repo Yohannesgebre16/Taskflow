@@ -2,7 +2,7 @@
 import { Button } from "./ui/button"
 import { Label } from "./ui/label"
 import { Input } from "./ui/input"
-import { SelectItem , SelectTrigger , SelectValue , SelectContent , Select} from "./ui/Select"
+import { SelectItem , SelectTrigger , SelectValue , SelectContent , Select} from "@/components/ui/select"
 import { Card , CardContent , CardHeader , CardTitle } from "./ui/card"
 import { createTask }  from "@/app/dashboard/workspaces/actions/task"
 type Props = {
