@@ -54,6 +54,54 @@ export async function createTask(formData:FormData){
 
 }
 
+export async function updateTask(formData:FormData){
+    const clerkUser = await currentUser()
+    if(!clerkUser){
+        throw new Error("Unauthorized")
+    }
+    const taskId = Number(formData.get("taskId"))
+    const workspaceId = Number(formData.get("workspaceId"))
+    const title = String (formData.get("title") ?? '').trim()
+    const description = String (formData.get("description") ?? '').trim()
+    const status = String (formData.get("status") ?? "TODO")
+    const priority = String (formData.get("priority") ?? "MEDIUM")
+    if(!taskId || !workspaceId || !title){
+        throw new Error("All fields are required please fill it properly")
+    }
+    const user = await prisma.user.findUnique({
+        where:{
+            clerkId: clerkUser.id
+        }
+    })
+
+    if(!user){
+        throw new Error("User not found")
+    }
+
+    const task = await prisma.task.findFirst({
+        where:{
+            id: taskId,
+            userId: user.id,
+            workspaceId: workspaceId,
+        }
+    })
+
+    if(!task){
+        throw new Error("Task not foundor you donot have permisssion")
+    }
+    await prisma.task.update({
+        where:{id: taskId},
+        data:{
+            title,
+            description: description || null , 
+            status: status as any, 
+            priority : priority as any, 
+        }
+    })
+    revalidatePath(`/dashboard/workspaces/${workspaceId}`)
+    redirect(`/dashboard/workspaces/${workspaceId}`)
+}
+
 
 export async function deleteTask (taskId: number , workspaceId: number){
     const clerkUser = await currentUser()
